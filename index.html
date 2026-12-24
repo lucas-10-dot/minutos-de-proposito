@@ -577,7 +577,7 @@ src="https://www.facebook.com/tr?id=1142489886806167&ev=PageView&noscript=1"
 .mp-slide figcaption{padding:14px 16px 16px;display:grid;gap:3px}
 .mp-slide figcaption strong{font-size:17px;color:#2d2417}
 .mp-slide figcaption span{font-size:14px;line-height:1.45;color:#6b5f4c}
-.mp-carousel-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:2px}
+.mp-carousel-nav{display:none;align-items:center;justify-content:center;gap:16px;margin-top:2px}
 .mp-carousel-nav button{width:42px;height:42px;border-radius:999px;border:1px solid #d9c69a;background:#fff;color:#7a5a16;font-size:28px;line-height:1;cursor:pointer}
 .mp-dots{display:flex;gap:7px}
 .mp-dots i{width:8px;height:8px;border-radius:999px;background:#d9c69a;display:block}
@@ -588,24 +588,22 @@ src="https://www.facebook.com/tr?id=1142489886806167&ev=PageView&noscript=1"
 <script>
 (function(){
  var c=document.getElementById('mpCarousel'); if(!c) return;
- var slides=c.children, dots=document.getElementById('mpDots');
- for(var i=0;i<slides.length;i++){var d=document.createElement('i'); if(i===0)d.className='on'; dots.appendChild(d);}
- function idx(){var w=slides[0].offsetWidth+16; return Math.max(0,Math.min(slides.length-1,Math.round(c.scrollLeft/w)));}
- function go(n){var w=slides[0].offsetWidth+16; c.scrollTo({left:n*w,behavior:'smooth'});}
- function paint(){var n=idx(); for(var i=0;i<dots.children.length;i++) dots.children[i].className=i===n?'on':'';}
- c.addEventListener('scroll',function(){requestAnimationFrame(paint);});
- document.getElementById('mpPrev').onclick=function(){go(Math.max(0,idx()-1));};
- document.getElementById('mpNext').onclick=function(){go(Math.min(slides.length-1,idx()+1));};
- var timer=null, paused=false;
- function auto(){ if(paused) return; var n=idx(); go(n>=slides.length-1?0:n+1); }
- function start(){ stop(); timer=setInterval(auto,2600); }
- function stop(){ if(timer) clearInterval(timer); timer=null; }
- c.addEventListener('pointerdown',function(){paused=true;stop();});
- c.addEventListener('touchstart',function(){paused=true;stop();},{passive:true});
- c.addEventListener('mouseenter',function(){paused=true;stop();});
- c.addEventListener('mouseleave',function(){paused=false;start();});
- document.addEventListener('visibilitychange',function(){ if(document.hidden){stop();} else if(!paused){start();} });
- start();
+ // duplica as paginas para rodar em circulo sem parar
+ var original=c.innerHTML;
+ c.innerHTML=original+original;
+ c.style.scrollSnapType='none';
+ c.style.overflowX='hidden';
+ var pos=0, last=null, speed=42; // pixels por segundo
+ function step(ts){
+   if(last===null) last=ts;
+   var dt=(ts-last)/1000; last=ts;
+   pos+=speed*dt;
+   var half=c.scrollWidth/2;
+   if(half>0 && pos>=half) pos-=half;
+   c.scrollLeft=pos;
+   requestAnimationFrame(step);
+ }
+ requestAnimationFrame(step);
 })();
 </script>
 
