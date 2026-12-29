@@ -884,22 +884,6 @@ src="https://www.facebook.com/tr?id=1142489886806167&ev=PageView&noscript=1"
   </div>
 </section>
 
-<!-- 8a. SOBRE O AUTOR -->
-<section class="author" id="autor">
-  <div class="wrap">
-    <div class="pic" id="autor-pic" aria-hidden="true"><span id="autor-ini">LO</span></div>
-    <div>
-      <span class="eyebrow">Sobre o autor</span>
-      <h2 id="autor-nome">Lucas Oliveira</h2>
-      <span class="role">Autor do Minutos de Propósito</span>
-      <p><b class="cfg-autor">Lucas Oliveira</b> escreveu o Minutos de Propósito para pais cristãos que querem ensinar a Palavra de Deus aos filhos dentro da rotina real da família, sem depender de tempo livre.</p>
-      <p>O livro parte de Deuteronômio 6:6-7 e de uma convicção simples: o que forma um filho na fé não são as grandes ocasiões, e sim a constância dos pequenos momentos, ao levantar, no caminho, em casa e ao deitar.</p>
-      <p class="story" id="autor-historia" hidden></p>
-      <div class="sign" id="autor-sign"></div>
-    </div>
-  </div>
-</section>
-
 <!-- 8b. MATERIAL DE APLICAÇÃO -->
 <section class="kit" id="material">
   <div class="wrap">
@@ -1116,18 +1100,6 @@ src="https://www.facebook.com/tr?id=1142489886806167&ev=PageView&noscript=1"
     $('contato-ig-wrap').hidden = false;
   }
   if (CONFIG.EMPRESA) { $('empresa').textContent = CONFIG.EMPRESA; $('empresa-wrap').hidden = false; }
-  if (CONFIG.AUTOR_NOME) {
-    $('autor-nome').textContent = CONFIG.AUTOR_NOME;
-    setAllN('.cfg-autor', CONFIG.AUTOR_NOME);
-    $('autor-ini').textContent = CONFIG.AUTOR_NOME.split(/\s+/).map(function(w){return w.charAt(0)}).slice(0,2).join('').toUpperCase();
-    $('autor-sign').textContent = '— ' + CONFIG.AUTOR_NOME;
-  }
-  function setAllN(sel,val){document.querySelectorAll(sel).forEach(function(n){n.textContent=val;});}
-  if (CONFIG.AUTOR_FOTO) {
-    var im = document.createElement('img'); im.src = CONFIG.AUTOR_FOTO; im.alt = CONFIG.AUTOR_NOME || 'Autor'; im.loading='lazy';
-    $('autor-pic').innerHTML=''; $('autor-pic').appendChild(im);
-  }
-  if (CONFIG.AUTOR_HISTORIA) { $('autor-historia').textContent = CONFIG.AUTOR_HISTORIA; $('autor-historia').hidden = false; }
   $('ano').textContent = new Date().getFullYear();
   function setAll(sel,val){document.querySelectorAll(sel).forEach(function(n){n.textContent=val;});}
   if (CONFIG.MINUTOS_DIA) {
