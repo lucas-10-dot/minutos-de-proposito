@@ -1044,6 +1044,17 @@ src="https://www.facebook.com/tr?id=1142489886806167&ev=PageView&noscript=1"
   </div>
 </footer>
 
+<style>
+  .wa-float{position:fixed;right:14px;bottom:86px;z-index:60;display:flex;align-items:center;gap:10px;background:#1faa55;color:#fff;text-decoration:none;font-weight:700;font-size:16px;line-height:1.25;padding:12px 18px 12px 14px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.28);max-width:calc(100vw - 28px)}
+  .wa-float small{display:block;font-weight:400;font-size:13px;opacity:.92}
+  .wa-float svg{flex:0 0 auto}
+  .wa-float[hidden]{display:none}
+</style>
+<a id="ajuda-wa" class="wa-float" href="#" target="_blank" rel="noopener" hidden>
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C23.95 6.45 17.5 2 12.04 2m0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24m4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.58 1.74-1.14.27-.56.27-1.04.19-1.14-.08-.1-.23-.16-.48-.28"/></svg>
+  <span>Precisa de ajuda para comprar?<small>Toque aqui e fale com a gente no WhatsApp</small></span>
+</a>
+
 <div class="sticky"><a class="cta cta-link" href="#comprar">Quero por R$ 19,90 à vista</a></div>
 
 <script>
@@ -1055,7 +1066,7 @@ src="https://www.facebook.com/tr?id=1142489886806167&ev=PageView&noscript=1"
     PRECO_POR_DIA: "R$ 0,50",     // ex.: "R$ 1,18" (preço dividido por 40)
     MINUTOS_DIA: "10",       // ex.: "10" (minutos de leitura por dia)
     GARANTIA_DIAS: 7,      // ex.: 7
-    CONTATO_WHATSAPP: "",  // só números, com DDI e DDD. ex.: "5511999999999"
+    CONTATO_WHATSAPP: "5532988180081",  // WhatsApp Business do Minutos de Propósito (DDD 32)
     CONTATO_INSTAGRAM: "", // ex.: "minutosdeproposito" (sem @)
     CONTATO_EMAIL: "suporte@minutosdeproposito.com.br",     // ex.: "contato@seudominio.com.br"
     EMPRESA: "",           // ex.: "Razão social, CNPJ 00.000.000/0001-00"
@@ -1091,8 +1102,12 @@ src="https://www.facebook.com/tr?id=1142489886806167&ev=PageView&noscript=1"
     $('contato-wrap').hidden = false;
   }
   if (CONFIG.CONTATO_WHATSAPP) {
-    $('contato-wa').href = 'https://wa.me/' + String(CONFIG.CONTATO_WHATSAPP).replace(/\D/g,'');
+    var waNum = String(CONFIG.CONTATO_WHATSAPP).replace(/\D/g,'');
+    var waMsg = encodeURIComponent('Olá! Estou na página do Minutos de Propósito e preciso de ajuda para finalizar minha compra.');
+    $('contato-wa').href = 'https://wa.me/' + waNum;
     $('contato-wa-wrap').hidden = false;
+    var ajuda = $('ajuda-wa');
+    if (ajuda) { ajuda.href = 'https://wa.me/' + waNum + '?text=' + waMsg; ajuda.hidden = false; }
   }
   if (CONFIG.CONTATO_INSTAGRAM) {
     var ig = String(CONFIG.CONTATO_INSTAGRAM).replace(/^@/,'');
